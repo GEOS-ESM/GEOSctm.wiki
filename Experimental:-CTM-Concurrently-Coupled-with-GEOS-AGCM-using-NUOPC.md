@@ -193,7 +193,15 @@ GOCART was verified and validated by comparing it to a CTM run and to an AGCM ch
 
 An experiment was run with three different configurations all running CO in GOCART: One with the online CTM, one with the internal AGCM chemistry, and one with the standalone CTM. The models were run for one month in October 2014. The online CTM behaved in a reasonable manner; the model didn't blow up and the fields look reasonable in their general structure compared to the AGCM. Though the concentrations are lower, but this may be due to the differences in the way chemistry and dynamics are run in the full model compared to the simplified CTM model.
 
+[[images/CO_in_online_ctm.gocart_chem.20141007_0300z.png]]
+
+[[images/CO_in_agcm.gocart_chem.20141007_0300z.png]]
+
+[[images/Standalone-CTM_CO.png]]
+
 ## Benchmarks
  A series of benchmarks were performed to measure the effect of running the CTM concurrently with the AGCM. First, a base case was run to measure the AGCM without the CTM. Then, the CTM was run concurrently on varying numbers of processors with different time-interpolation interval at C360: from 6 hours, down to exchanging the fields every timestep, while the AGCM was run on a constant 1536 processors at C720 resolution.
 
 Depending on the number of processors running the CTM resulted in a slowdown of anywhere from ~2% with a 6-hr exchange of fields and 384 processors, up to ~20% exchanging fields every timestep on 96 processors. 
+
+[[images/benchmark.png]]
