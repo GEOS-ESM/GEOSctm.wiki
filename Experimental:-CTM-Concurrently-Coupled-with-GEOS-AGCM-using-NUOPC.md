@@ -16,44 +16,69 @@ Current work is underway to provide re-gridding capability that allows the two m
 
 **These instructions require using shell tcsh.**
 ## GEOS CTM
-The GEOS CTM is a stripped-down version of the full atmospheric model that includes just the chemistry and dynamics portions of the model, along with the CTM itself to organize calls to those components and derive fields from meteorological fields provided by analysis files (e.g. MERRA2). The chemistry model is itself a wrapper around other chemistry models (GOCART, GEOSchem) and can be configured in various ways. 
+The GEOS CTM is a stripped-down version of the full atmospheric model that includes just the chemistry and dynamics portions of the model, along with the CTM itself to organize calls to those components and derive fields from meteorological fields provided by analysis files (e.g. MERRA2). The chemistry model is itself a wrapper around other chemistry models (GOCART, GEOSchem) and can be configured in various ways.
+
+## Preliminary Steps
+In your `.bashrc` or `.tcshrc` or other rc file add a line:
+```
+module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES11
+```
+Now load the `GEOSenv` module:
+```
+module load GEOSenv
+```
+which obtains the latest `git`, `CMake`, and `manage_externals` modules.
+
 
 ## Repository
 The code can be obtained on Github at:
-
-`git clone git@github.com:GEOS-ESM/GEOSctm.git`
+```
+git clone git@github.com:GEOS-ESM/GEOSctm.git
+```
 
 then checkout the correct branch
 
-`cd GEOSctm`
+```
+cd GEOSctm
+git checkout feature/online-ctm
+```
 
-`git checkout feature/online-ctm`
+To checkout the rest of the model using the `mepo` tool, you run:
 
-Run checkout_externals to populate the repository
-
-`checkout_externals`
+```
+mepo init
+mepo clone
+```
 
 ## Building the Model
 
 Building the coupled model can be done be performing the same steps outlined in the GEOS repository on Github using CMake:
 
-`source @env/g5_modules`
+On `tcsh`:
+```
+source @env/g5_modules
+```
 
-Make a build directory for an out-of-source build
+On `bash`:
+```
+source @env/g5_modules
+```
 
-`mkdir build`
+Make a build directory for an out-of-source build:
 
-`cd build`
+```
+mkdir build
+cd build
+cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
+```
 
-`cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Debug (or Release)`
+To build with debug flags add `-DCMAKE_BUILD_TYPE=DEBUG` to the CMake command.
 
-Run the set_configuration script which will perform a sparse checkout
+Then, build the model:
 
-Then, build the model
-
-`make -jx install`
-
-where `x` is the number of processes to build on.
+```
+make -j6 install
+```
 
 ##  Obtaining the Experiment
 
