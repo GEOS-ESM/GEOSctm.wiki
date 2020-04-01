@@ -96,7 +96,7 @@ cp -r /discover/nobackup/wjamieso/experiments/online-ctm_sequential <EXP DIR>
 
 Note that a concurrent experiment will require twice as many processors as a sequential experiment
 
-The run script is in the copied experiment director: `gcm-ctm_run.j`. In that script you will need to change `GEOSDIR` and `GEOSUTIL` to your model's `install` directory, `GEOSBIN` to your model's `install/bin` directory, and `GEOSETC` to your model's `install/etc` directory`.
+The run script is in the copied experiment director: `gcm-ctm_run.j`. In that script you will need to change `GEOSDIR` `install` directory.
 
 To run the experiment one can submit the run script with `sbatch gcm_ctm_run.j` or request an interactive session with at least 12 processors and run the script directly.
 
