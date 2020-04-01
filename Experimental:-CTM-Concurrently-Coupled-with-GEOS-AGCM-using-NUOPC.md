@@ -80,15 +80,25 @@ Then, build the model:
 make -j6 install
 ```
 
-##  Obtaining the Experiment
+##  Obtaining and Running the Experiment
 
-The experiment must be copied from `/discover/nobackup/kgerheis/online_ctm_experiment` into a local directory of your choice.
+The experiment must be copied from a directory on Discover into a local directory of your choice.
 
-`cp -r /discover/nobackup/kgerheis/experiments/online_ctm_experiment <EXP DIR>`
+To copy a concurrent GCM-CTM experiment use:
+```
+cp -r /discover/nobackup/wjamieso/experiments/online-ctm_concurrent <EXP DIR>
+```
 
-The run script is in the copied experiment director: `gcm-ctm_run.j`.  In that script change the `GEOSDIR` and `GEOSBIN` directories to point to your checkout of the `GEOSsystem` repository and its bin directory respectively.
+To copy a sequential GCM-CTM experiment use:
+```
+cp -r /discover/nobackup/wjamieso/experiments/online-ctm_sequential <EXP DIR>
+```
 
-Then change `EXPDIR` and `HOMDIR` to the location of the experiment you copied.
+Note that a concurrent experiment will require twice as many processors as a sequential experiment
+
+The run script is in the copied experiment director: `gcm-ctm_run.j`. In that script you will need to change `GEOSDIR` and `GEOSUTIL` to your model's `install` directory, `GEOSBIN` to your model's `install/bin` directory, and `GEOSETC` to your model's `install/etc` directory`.
+
+To run the experiment one can submit the run script with `sbatch gcm_ctm_run.j` or request an interactive session with at least 12 processors and run the script directly.
 
 ## CTM_GridComp.rc
 
