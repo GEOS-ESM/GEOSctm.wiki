@@ -80,7 +80,7 @@ Then, build the model:
 make -j6 install
 ```
 
-##  Obtaining and Running the Experiment
+##  Obtaining and Running an Experiment
 
 The experiment must be copied from a directory on Discover into a local directory of your choice.
 
@@ -99,6 +99,37 @@ Note that a concurrent experiment will require twice as many processors as a seq
 The run script is in the copied experiment director: `gcm-ctm_run.j`. In that script you will need to change `GEOSDIR` `install` directory.
 
 To run the experiment one can submit the run script with `sbatch gcm_ctm_run.j` or request an interactive session with at least 12 processors and run the script directly.
+
+## Creating a New Experiment
+
+Currently only the resolutions: C48 and C90 are fully supported with the `nuopc_setup` script.
+
+To create a new experiment on Discover you first need to copy the experiment templates to your repository's install bin after building it:
+```
+cp -R /discover/nobackup/wjamieso/ctm_online_templates/* /path/to/repository/install/bin/.
+```
+You then can run the setup script inside the install bin using:
+```
+cd /path/to/repository/install
+~wjamieso/bin/nuopc_setup
+```
+and then answering the questions the script asks. Note that the experiment directory needs to already exist, and its default value is given by the value of the environment variable `EXPERIMENTS`.
+
+The script creates an experiment in `/path/to/experiment directory/experiment name` as based on the answers you provided. To run an experiment you need to create or copy the correct restarts and `cap_restart` files for the GCM. One can copy an example set of restarts using
+```
+cp /discover/nobackup/wjamieso/ctm_online_restarts/restarts/<RESOLUTION>/* <EXP DIR>
+```
+where `<RESOLUTION>` is the resolution you chose for the GCM and `<EXP DIR>` is the experiment's directory.
+
+Note that the `nuopc_setup` script can recreate any experiment without the need to answer any questions by using the `answers.yaml` file it created in the experiment directory. Note that either the experiment name needs to be different and or experiment overwrite needs to be set to `true` in order to directly create an experiment using the `answers.yaml` file. To do this copy the templates used to the new model install directory using:
+```
+cp -R <EXP DIR>/templates/* /path/to/new repository/install/bin/.
+```
+Then one can create an identical setup using:
+```
+cd /path/to/new repository/install
+~wjamieso/bin/nuopc_setup <EXP DIR>/answers.yaml
+```
 
 ## CTM_GridComp.rc
 
