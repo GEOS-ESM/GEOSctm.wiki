@@ -20,7 +20,7 @@ It uses the GEOS-5 Earth System Modeling Framework (ESMF) infrastructure
 to drive the GEOS-5 Chemistry component (that includes options for
 the Global Modeling Initiative (GMI) [Logan et al., 2003], the Global Ozone Chemistry Aerosol Radiation and Transport (GOCART)
 [Chin et al., 2000], GEOS-Chem [Bey et al., 2001], etc.).
-Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 2015a][Kouatchou et al., 2015b].
+Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 2015][Kouatchou et al., 2017].
 
 The main components of GEOS-5 CTM are:
 
