@@ -146,6 +146,8 @@ The `CTM_GridComp.rc` file is used to set options for Convection, Diffusion and 
 #### Meteorological Data
 We need to set the variable metType that has two options: MERRA2 (default, can also be used for FP-IT data) and XXXXXXX.
 
+If you need to use the FP forcing data file...
+
 #### Convection
 By default, Convection is activated for GMI and not for other configurations. In case we want to exercise Convection for non-GMI experiments, we need to set:
 
@@ -211,6 +213,10 @@ To produce a field by the HISTORY component, it is important to know the acronym
 | Diffusion | DIFFUSION |
 
 #### Settings for Overpass Outputs
+
+5.5 Running using RAS Calculations
+
+5.6 Running using Forcing Data Files on CS Grid
 
 The Overpass diagnostics (at 10 am and 2 pm) are created in the GEOSchem Cinderella component.
 The available fields are:
