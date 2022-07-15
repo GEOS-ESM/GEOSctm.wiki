@@ -109,7 +109,7 @@ You will answer a series of questions to determine the model configuration (hori
 
 | | Options Available |
 | --- | ---- |
-| Horizontal Resolution (deg) | 2, 1, 1/2, 1/4, 1/8, 1/16 |
+| Horizontal Resolution (deg) | 8, 4, 2, 1, 1/2, 1/4, 1/8, 1/16 |
 | Chemistry | Passive Tracer, GOCART, GMI, Idealized Passive Tracer |
 | Driving Dataset | MERRA2, FP |
 
@@ -215,31 +215,34 @@ To produce a field by the HISTORY component, it is important to know the acronym
 The Overpass diagnostics (at 10 am and 2 pm) are created in the GEOSchem Cinderella component.
 The available fields are:
 
-   OVP10_AIRDENS          moist_air_density_10am_local (kg m-3)
-   OVP14_AIRDENS          moist_air_density_2pm_local (kg m-3)
-   OVP10_T                air_temperature_10am_local (K)
-   OVP14_T                air_temperature_2pm_local (K)
-   OVP10_PL               mid_level_pressure_10am_local (Pa)
-   OVP14_PL               mid_level_pressure_2pm_local (Pa)
-   OVP10_PLE              edge_pressure_10am_local (Pa)
-   OVP14_PLE              edge_pressure_2pm_local (Pa)
-   OVP10_QV_VMR           water_vapor_10am_local (mol mol-1)
-   OVP14_QV_VMR           water_vapor_2pm_local (mol mol-1)
-   OVP10_QLTOT            mass_fraction_of_cloud_liquid_water_10am_local (kg kg-1)
-   OVP14_QLTOT            mass_fraction_of_cloud_liquid_water_2pm_local (kg kg-1)
-   OVP10_PS               surface_pressure_10am_local (Pa)
-   OVP14_PS               surface_pressure_2pm_local (Pa)
-   OVP10_PPBL             pbltop_pressure_10am_local (Pa)
-   OVP14_PPBL             pbltop_pressure_2pm_local (Pa)
-   OVP10_TROPP            tropopause_pressure_10am_local (Pa)
-   OVP14_TROPP            tropopause_pressure_2pm_local (Pa)
-   OVP10_U10M             eastward_10m_wind_speed_10am_local (m s-1)
-   OVP14_U10M             eastward_10m_wind_speed_2pm_local (m s-1)
-   OVP10_V10M             northward_10m_wind_speed_10am_local (m s-1)
-   OVP14_V10M             northward_10m_wind_speed_2pm_local (m s-1)
+| Short Names | Long Names |
+| --- | --- |
+|   OVP10_AIRDENS   |       moist_air_density_10am_local (kg m-3) |
+|   OVP14_AIRDENS   |       moist_air_density_2pm_local (kg m-3) |
+|   OVP10_T         |       air_temperature_10am_local (K) |
+|   OVP14_T         |       air_temperature_2pm_local (K) |
+|   OVP10_PL        |       mid_level_pressure_10am_local (Pa) |
+|   OVP14_PL        |       mid_level_pressure_2pm_local (Pa) |
+|   OVP10_PLE       |       edge_pressure_10am_local (Pa) |
+|   OVP14_PLE       |       edge_pressure_2pm_local (Pa) |
+|   OVP10_QV_VMR    |       water_vapor_10am_local (mol mol-1) |
+|   OVP14_QV_VMR    |       water_vapor_2pm_local (mol mol-1) |
+|   OVP10_QLTOT     |       mass_fraction_of_cloud_liquid_water_10am_local (kg kg-1) |
+|   OVP14_QLTOT     |       mass_fraction_of_cloud_liquid_water_2pm_local (kg kg-1) |
+|   OVP10_PS        |       surface_pressure_10am_local (Pa) |
+|   OVP14_PS        |       surface_pressure_2pm_local (Pa) |
+|   OVP10_PPBL      |       pbltop_pressure_10am_local (Pa) |
+|   OVP14_PPBL      |       pbltop_pressure_2pm_local (Pa) |
+|   OVP10_TROPP     |       tropopause_pressure_10am_local (Pa) |
+|   OVP14_TROPP     |       tropopause_pressure_2pm_local (Pa) |
+|   OVP10_U10M      |       eastward_10m_wind_speed_10am_local (m s-1)
+|   OVP14_U10M      |       eastward_10m_wind_speed_2pm_local (m s-1) |
+|   OVP10_V10M      |       northward_10m_wind_speed_10am_local (m s-1) |
+|   OVP14_V10M      |       northward_10m_wind_speed_2pm_local (m s-1) |
 
 A sample setting in the `HISTORY.rc` file is:
 
+```
    ovpC.template:   '%y4%m2%d2_%h2%n2z.nc4',
    ovpC.archive:    '%c/Y%y4',
    ovpC.format:     'CFIO',
@@ -258,6 +261,8 @@ A sample setting in the `HISTORY.rc` file is:
                       'OVP10_PPBL'        , 'CHEMENV'      ,
                       'OVP10_QV_VMR'      , 'CHEMENV'      ,
                     ::
+
+```
 
 #### Settings for Budget Outputs
 
