@@ -25,7 +25,7 @@ Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 201
 The main components of GEOS-5 CTM are:
 
 - **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
-- **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem\_GridComp/` defines this component.
+- **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
 - **Diffusion**: component where various diffusion methods are implemented.
 - **Convection**: component where various convection methods are implemented.
 - **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
@@ -35,12 +35,58 @@ The main components of GEOS-5 CTM are:
 
 ## 3 Compiling the Code
 
+From the `GEOSctm/` directory, issue the commands:
+
+    mkdir build
+    cd build
+    cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
+    make -j4 install
+
+If everything goes well, the executable `GEOSctm.x` will be in the directory `GEOSctm/install/bin/`.
+
 ## 4 Running the Code
+
+In order to run GEOS-5 CTM, a "setup" script is available with a suite of default configurations. Go to the directory `GEOSctm/install/bin/` and run the script:
+
+    ./ctm_setup
+
+You will answer a series of questions to determine the model configuration (horizontal resolution, type of Chemistry, driving dataset, etc.) you are interested in. The table below shows the possible configuration options.
+
+| | Options Available |
+| --- | ---- |
+| Horizontal Resolution (deg) | 2, 1, 1/2, 1/4, 1/8, 1/16 |
+| Chemistry | Passive Tracer, GOCART, GMI, Idealized Passive Tracer |
+| Driving Dataset | MERRA2, FP |
+
+The script will automatically generate configuration files and run scripts. In your experiment directory, it will create:
+
+    CAP.rc:                 file containing information on start date & time,
+                            end date & time of job segment, duration of job
+                            segment, stop date & time of entire experiment.
+    HISTORY.rc:             file for selecting the type of diagnostics to be produced
+    ctm_run.j:              SLURM script for submitting the job
+    RC/                     contains all the resource files needed to drive the model
+    CTM_GridComp.rc:        file for turning on/off Convection, Diffusion  
+                            and for selecting the type of meteorological 
+                            driving (MERRA2 or FP) 
+    GEOSCTM.rc:             file for setting model parameters
+    MAPL_ExtData.rc:        file needed by ExtData to read external data files
+
+Before submitting the job script, create the file:
+
+    cap_restart:            ASCII file containing (single line) starting the
+                            date (YYYYMMDD) and time (HHMMSS) of the job segment
+                            in the format: YYYYMMDD HHMMSS
+
+and then issue the command:
+
+    qsub ctm_run.j
+
 
 ## 5 Changing Default Configuration
 ### 5.1 CTM_GridComp.rc File
 
-The CTM_GridComp.rc file is used to set options for Convection, Diffusion and the type meteorological data.
+The `CTM_GridComp.rc` file is used to set options for Convection, Diffusion and the type meteorological data.
 
 #### Meteorological Data
 We need to set the variable metType that has two options: MERRA2 (default, can also be used for FP-IT data) and XXXXXXX.
