@@ -20,7 +20,7 @@ It uses the GEOS-5 Earth System Modeling Framework (ESMF) infrastructure
 to drive the GEOS-5 Chemistry component (that includes options for
 the Global Modeling Initiative (GMI) [Logan et al., 2003], the Global Ozone Chemistry Aerosol Radiation and Transport (GOCART)
 [Chin et al., 2000], GEOS-Chem [Bey et al., 2001], etc.).
-Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 2015].
+Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 2015a][Kouatchou et al., 2015b].
 
 The main components of GEOS-5 CTM are:
 
@@ -296,9 +296,11 @@ after making your changes and committing them to your local feature branch repos
 
 [Bey et al., 2001] Bey, I., Jacob, D. J., M.Yantosca, R., Logan, J. A., Filed, B. D., Fiore, A. M., Li, Q., Liu, H. Y., Mickley, L. J., and Schiltz, M. G. (2001). Global modeling of tropospheric chemistry with assimilated meteorology: Model description and evaluation,. J. Geophys. Res., 106:23073–23095.
 
-[Chin et al., 2000] Chin, M., Rood, R. B., Lin, S.-J., Muller, J., and Thompson, A. (2000). At- mospheric sulfur cycle simulated in the global model GOCART: model description and global properties. J. Geophys. Res., 105:24671–24687.
+[Chin et al., 2000] Chin, M., Rood, R. B., Lin, S.-J., Muller, J., and Thompson, A. (2000). Atmospheric sulfur cycle simulated in the global model GOCART: model description and global properties. J. Geophys. Res., 105:24671–24687.
 
 [Kouatchou et al., 2015] Kouatchou, J., A. Molod, J. E. Nielsen, B. Auer, W. Putman and T. Clune, GEOS-5 Chemistry Transport Model User’s Guide. GMAO Office Note No. 8 (Version 1.0), 26 pp, available from http://gmao.gsfc.nasa.gov/pubs/office_notes.
+
+[Kouatchou et al., 2017] Kouatchou, J., T. Clune, B. Auer, J. E. Nielsen and A. Molod (2017) [Parallel performance analysis of two infrastructure frameworks for GMI chemistry](https://ams.confex.com/ams/97Annual/webprogram/Paper315705.html), American Meteorological Society’s Third Symposium on High Performance Computing for Weather, Water, and Climate.
 
 [Logan et al., 2003] Logan, J. A., Bergmann, D., Rodriguez, J., Chatfield, R., Considine, D., Wang, Y., Jacob, D., Prather, M., Rotman, D., and Cameron-Smith, P. (2003). Evaluation of tropo- spheric chemistry simulations for the Global Modeling Initiative (GMI). Geophysical Research Abstracts, 5.
 
