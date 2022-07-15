@@ -33,10 +33,16 @@ The main components of GEOS-5 CTM are:
 
 ## 2 Obtaining the Code
 
-### Load the Modules
+### Initial Steps
 
+Before you start manipulating the CTM code, you need to issue the commands to load the modules:
+
+```
    module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
    module load GEOSenv
+```
+
+which make available the latest `git`, `CMake`, and `mepo` modules.
 
 ### Cloning the CTM Code
 
@@ -107,7 +113,7 @@ In order to run GEOS-5 CTM, a "setup" script is available with a suite of defaul
 
 You will answer a series of questions to determine the model configuration (horizontal resolution, type of Chemistry, driving dataset, etc.) you are interested in. The table below shows the possible configuration options.
 
-| | Options Available |
+|  Name | Available Options |
 | --- | ---- |
 | Horizontal Resolution (deg) | 8, 4, 2, 1, 1/2, 1/4, 1/8, 1/16 |
 | Chemistry | Passive Tracer, GOCART, GMI, Idealized Passive Tracer |
@@ -137,6 +143,10 @@ and then issue the command:
 
     qsub ctm_run.j
 
+**Remark:** When you run the `ctm_setup` script, the template files `MERRA2_ExtData.rc.tmpl` 
+`FP_ExtData.rc.tmpl` are generated.
+At run time, the SLURM script `ctm_run.j` manipulates one of them (based on the initial settings)
+ to create a file similar to MAPL_ExtData.rc.
 
 ## 5 Changing Default Configuration
 ### 5.1 CTM_GridComp.rc File
