@@ -11,7 +11,7 @@ This document describes the basic components of the GEOS-5 CTM, and is a user's 
 obtain and run simulations on the NCCS `Discover` platform. 
 In addition, we provide information on how to change the model configuration input files to meet users' needs.
 
-## Background
+## 1 Background
 
 The GEOS-5 Chemistry Transport Model (CTM) integrates one configurable CTM with options for running any chemistry module 
 currently available within the GEOS-5 GCM code base.
@@ -30,6 +30,88 @@ The main components of GEOS-5 CTM are:
 - **Convection**: component where various convection methods are implemented.
 - **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
 - **CTM Hist**: works along with the Cinderella component only to derive fields for HISTORY.
+
+## 2 Obtaining the Code
+
+## 3 Compiling the Code
+
+## 4 Running the Code
+
+## 5 Changing Default Configuration
+### 5.1 CTM_GridComp.rc File
+
+The CTM_GridComp.rc file is used to set options for Convection, Diffusion and the type meteorological data.
+
+#### Meteorological Data
+We need to set the variable metType that has two options: MERRA2 (default, can also be used for FP-IT data) and XXXXXXX.
+
+#### Convection
+By default, Convection is activated for GMI and not for other configurations. In case we want to exercise Convection for non-GMI experiments, we need to set:
+
+      do_ctmConvection: T
+            convecType: 1  # convective transport only
+
+#### Diffusion
+By default, Duffusion is activated all configurations but Passive Tracer. In case we want to exercise Diffusion, we need to set:
+      do_ctmDiffusion: T
+
+### 5.2 Duration of Experiment
+In the process of generating the configuration scripts, the following files were created:
+
+- CAP.rc: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
+- ctm_run.j: SLURM script
+- cap_restart: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
+
+Assume that we want to carry out a 12-month experiment with January 1, 2005 as starting date.
+We want to run one month at the time. The file cap_restart will have 
+
+    20050101 000000
+
+and the file CAP.rc will have the settings:
+
+    BEG_DATE: 20000101 000000
+    END_DATE: 20060101 000000
+    JOB_SGMT: 00000031 000000
+
+Note that the stop date END_DATE is January 1, 2006. We will need to submit the PBS script:
+
+    qsub ctm_run.j
+
+When the first job segment is completed (for January 2005), the script will resubmit itself. The file cap_restart will automatically be updated to contain:
+
+    20050201 000000
+
+### 5.3 ExtData Component
+GEOS-5 contains the Gridded Component ExtData that has the ability to read from external files variables needed by the model. ExtData
+
+- Relies on a resource file that lists the variables to be read in. Each variable is represented with the following information: short name, dimension, unit, path to netCDF/hdf file containing the variable, variable name in the file, reading frequency, etc.
+- Can perform unit conversion. It has basic scaling and offset calculations.
+- Does time interpolation.
+- Does vertical interpolation.
+- Does on the fly regridding.
+- Is called at every time step before all the other run methods (Physics, Dynamics).
+- Is the last ESMF gridded component the entire code will rely on to look for the availability of a given variable (requested by another ESMF gridded component). If the variable cannot be provided, the code will abort.
+
+### 5.4 Outputting Variables
+
+#### Component Names
+To produce a field by the HISTORY component, it is important to know the acronym of the component which owns it. The table below lists the main component names and their acronyms.
+
+| Component Name | Name in HISTORY.rc |
+| --- | --- |
+| GEOS-5 CTM Cinderella | CTMenv |
+| CTM History | CTMhist |
+| GEOSchem Cinderella | CHEMENV |
+| Passive Tracer | TR |
+| Idealized Passive Tracer | pTracers |
+| GOCART Chemistry | GOCART |
+| GMI Chemistry | GMICHEM |
+| Convection | CONVECTION |
+| Diffusion | DIFFUSION |
+
+#### Settings for Overpass Outputs
+
+#### Settings for Budget Outputs
 
 ### Bibliography
 
