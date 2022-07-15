@@ -33,16 +33,71 @@ The main components of GEOS-5 CTM are:
 
 ## 2 Obtaining the Code
 
+### Load the Modules
+
+   module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
+   module load GEOSenv
+
+### Cloning the CTM Code
+
+Assuming that you want to get the branch name `vXX.YY.ZZ`, issue the command:
+
+    git clone -b vXX.YY.ZZ git@github.com:GEOS-ESM/GEOSctm.git
+
+You will get the directory `GEOSctm` that contains:
+
+    CMakeLists.txt     CODE_OF_CONDUCT.md  config/          COPYRIGHT  LICENSE-NOSA        README.md
+    CMakePresets.json  components.yaml     CONTRIBUTING.md  LICENSE    parallel_build.csh  src/
+
+If we zoom in `src/`, we will have the basic directory structure:
+
+    src/
+    src/Applications
+    src/Applications/GEOSctm_App/
+    src/Components/
+    src/Components/GEOSctm_GridComp/
+    src/Components/GEOSctm_GridComp/CTMconvection_GridComp/
+    src/Components/GEOSctm_GridComp/CTMdiffusion_GridComp/
+    src/Components/GEOSctm_GridComp/CTMpTracers_GridComp/
+    src/Shared/
+
+At this stage, the `Shared/` is empty and the `GEOSctm_GridComp/` folder only has components specific to the CTM (Cinderella, Idealized Passive Tracer, Convection and Diffusion).
+In the next section, we will also obtain the external components (Chemistry, Advection, etc.).
+
+### Checkout the External Components
+
+To be able to compile and run the CTM code, we need to checkout components that are not specific to the CTM.
+
+From the terminal, type:
+
+    mepo clone
+
+and the following components will be added (all of them starting with `@`):
+
+    @env/
+    @cmake/
+    src/Shared/@FMS/
+    src/Shared/@GMAO_Shared/
+    src/Shared/@MAPL/
+    src/Components/GEOSctm_GridComp/@FVdycoreCubed_GridComp/
+    src/Components/GEOSctm_GridComp/@GEOSchem_GridComp/
+       
+
 ## 3 Compiling the Code
 
 From the `GEOSctm/` directory, issue the commands:
 
+    source @env/g5_modules
     mkdir build
     cd build
     cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
     make -j4 install
 
 If everything goes well, the executable `GEOSctm.x` will be in the directory `GEOSctm/install/bin/`.
+
+In case you want to compile the code in debugging mode, the `cmake` command should be:
+
+    cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Debug
 
 ## 4 Running the Code
 
@@ -157,7 +212,64 @@ To produce a field by the HISTORY component, it is important to know the acronym
 
 #### Settings for Overpass Outputs
 
+The Overpass diagnostics (at 10 am and 2 pm) are created in the GEOSchem Cinderella component.
+The available fields are:
+
+   OVP10_AIRDENS          moist_air_density_10am_local (kg m-3)
+   OVP14_AIRDENS          moist_air_density_2pm_local (kg m-3)
+   OVP10_T                air_temperature_10am_local (K)
+   OVP14_T                air_temperature_2pm_local (K)
+   OVP10_PL               mid_level_pressure_10am_local (Pa)
+   OVP14_PL               mid_level_pressure_2pm_local (Pa)
+   OVP10_PLE              edge_pressure_10am_local (Pa)
+   OVP14_PLE              edge_pressure_2pm_local (Pa)
+   OVP10_QV_VMR           water_vapor_10am_local (mol mol-1)
+   OVP14_QV_VMR           water_vapor_2pm_local (mol mol-1)
+   OVP10_QLTOT            mass_fraction_of_cloud_liquid_water_10am_local (kg kg-1)
+   OVP14_QLTOT            mass_fraction_of_cloud_liquid_water_2pm_local (kg kg-1)
+   OVP10_PS               surface_pressure_10am_local (Pa)
+   OVP14_PS               surface_pressure_2pm_local (Pa)
+   OVP10_PPBL             pbltop_pressure_10am_local (Pa)
+   OVP14_PPBL             pbltop_pressure_2pm_local (Pa)
+   OVP10_TROPP            tropopause_pressure_10am_local (Pa)
+   OVP14_TROPP            tropopause_pressure_2pm_local (Pa)
+   OVP10_U10M             eastward_10m_wind_speed_10am_local (m s-1)
+   OVP14_U10M             eastward_10m_wind_speed_2pm_local (m s-1)
+   OVP10_V10M             northward_10m_wind_speed_10am_local (m s-1)
+   OVP14_V10M             northward_10m_wind_speed_2pm_local (m s-1)
+
+A sample setting in the `HISTORY.rc` file is:
+
+   ovpC.template:   '%y4%m2%d2_%h2%n2z.nc4',
+   ovpC.archive:    '%c/Y%y4',
+   ovpC.format:     'CFIO',
+   ovpC.mode:       'instantaneous',
+   ovpC.frequency:  240000,
+   ovpC.duration:   240000,
+   ovpC.ref_time:   000000,
+   ovpC.resolution: 180 91,
+   ovpC.fields:       'OVP10_PS'          , 'CHEMENV'      ,
+                      'OVP10_T'           , 'CHEMENV'      ,
+                      'OVP10_PL'          , 'CHEMENV'      ,
+                      'OVP10_U10M'        , 'CHEMENV'      ,
+                      'OVP10_V10M'        , 'CHEMENV'      ,
+                      'OVP10_TROPP'       , 'CHEMENV'      ,
+                      'OVP10_QLTOT'       , 'CHEMENV'      ,
+                      'OVP10_PPBL'        , 'CHEMENV'      ,
+                      'OVP10_QV_VMR'      , 'CHEMENV'      ,
+                    ::
+
 #### Settings for Budget Outputs
+
+## 6 Making Changes to the Code
+
+If you need to make changes to the code, we recommend that you first create a feature branch, immediately after checking out the code:
+
+    git checkout -b feature_branch_name
+
+after making your changes and committing them to your local feature branch repository, you can push them to the remote feature branch repository:
+
+    git push --set-upstream origin feature_branch_name
 
 ### Bibliography
 
