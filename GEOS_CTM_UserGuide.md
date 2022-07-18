@@ -218,7 +218,7 @@ There is also an option to read in CX, CY, MFX & MFY from forcing data files. Yo
     read_advCoreFields: T
 ``` 
 
-By default, it is assume that the CX, CY, MFX & MFY are in the lat-lon grid. If they are instead in the cubed-sphere grid, the surface pressure (PS) and the specific humidity (Q) also need to be read in the cubed-sphere grid.
+By default, it is assumed that the CX, CY, MFX & MFY are in the lat-lon grid. If they are instead in the cubed-sphere grid, the surface pressure (PS) and the specific humidity (Q) also need to be read in the cubed-sphere grid.
 
 ### 5.2 Duration of Experiment
 In the process of generating the configuration scripts, the following files were created:
@@ -405,7 +405,22 @@ You can output the tendencies of the fields friendly to those components.
 
 ### 5.5 Running using RAS Calculations
 
+When the setting:
+
+```
+    enable_rasCalculations: T
+```
+
+is available in the `CTM_GridComp.rc` file, the CTM Cinderella component will compute (suing the RAS module) the convective mass fluxes and pass them to the Convective components.
+
 ### 5.6 Running using Forcing Data Files on CS Grid
+
+As we stated earlier, by default the code expects all the data files to be in the lat-lon grid. However, we have made experiments (using the FP data files) where CX, CY, MFX & MFY were in the cubed-sphere grid. In such experiments, the surface pressure (PS) and the specific humidity (Q) were also on the cubed-sphere grid whereas all the other fields remained in the lat-lon grid.
+It is required to have the following setting in the `CTM_GridComp.rc` file:
+
+```
+    read_advCoreFields: T
+```
 
 ## 6 Making Changes to the Code
 
