@@ -205,6 +205,26 @@ GEOS-5 contains the Gridded Component ExtData that has the ability to read from 
 - Is called at every time step before all the other run methods (Physics, Dynamics).
 - Is the last ESMF gridded component the entire code will rely on to look for the availability of a given variable (requested by another ESMF gridded component). If the variable cannot be provided, the code will abort.
 
+#### Files with Multiple Records
+
+```
+SLP         'Pa'             N        N           0                 0.0      1.0     SLP          /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
+T           'K'              N        N           0                 0.0      1.0     T             /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+PS          'Pa'             N        N           0                 0.0      1.0     PS           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
+UC0;VC0     'm s-1'          N        N           0                 0.0      1.0     U;V           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+UC1;VC1     'm s-1'          N        N           0;730            0.0      1.0     U;V    /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+```
+
+#### Files with One Record
+
+```
+SLP         'Pa'             N        N           0                 0.0      1.0     SLP          /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg1_2d_slv_Nx.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
+T           'K'              N        N           0                 0.0      1.0     T             /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
+PS          'Pa'             N        N           0                 0.0      1.0     PS           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
+UC0;VC0     'm s-1'          N        N           0                 0.0      1.0     U;V          /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
+UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0     U;V          /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
+```
+
 ### 5.4 Outputting Variables
 
 #### Component Names
