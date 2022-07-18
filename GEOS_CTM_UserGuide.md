@@ -278,6 +278,47 @@ A sample setting in the `HISTORY.rc` file is:
 
 #### Settings for Budget Outputs
 
+The CTM code can produce tendencies for Advection (`TRADVI`), Diffusion (`TRI`) and Convection (`MTRI`). 
+You can output the tendencies of the fields friendly to those components.
+
+```
+  conv_tendency.template:   '%y4%m2%d2_%h2%n2z.nc4',
+  conv_tendency.archive:    '%c/Y%y4',
+  conv_tendency.format:     'CFIO',
+  conv_tendency.mode:       'instantaneous',
+  conv_tendency.frequency:  010000,
+  conv_tendency.duration:   240000,
+  conv_tendency.ref_time:   000000,
+  conv_tendency.resolution: 180 91,
+  conv_tendency.fields:  'MTRI%GOCART::CO2IM'         , 'GEOSctm'      , 'CO2_MOISTTEND',
+                         'MTRI%GOCART::COIM'          , 'GEOSctm'      , 'CO_MOISTTEND',
+               ::
+
+  diff_tendency.template:   '%y4%m2%d2_%h2%n2z.nc4',
+  diff_tendency.archive:    '%c/Y%y4',
+  diff_tendency.format:     'CFIO',
+  diff_tendency.mode:       'instantaneous',
+  diff_tendency.frequency:  010000,
+  diff_tendency.duration:   240000,
+  diff_tendency.ref_time:   000000,
+  diff_tendency.resolution: 180 91,
+  diff_tendency.fields:  'TRI%GOCART::CO2IT'         , 'GEOSctm'      , 'CO2_TURBTEND',
+                         'TRI%GOCART::COIT'          , 'GEOSctm'      , 'CO_TURBTEND',
+               ::
+
+  adv_tendency.template:   '%y4%m2%d2_%h2%n2z.nc4',
+  adv_tendency.archive:    '%c/Y%y4',
+  adv_tendency.format:     'CFIO',
+  adv_tendency.mode:       'instantaneous',
+  adv_tendency.frequency:  010000,
+  adv_tendency.duration:   240000,
+  adv_tendency.ref_time:   000000,
+  adv_tendency.resolution: 180 91,
+  adv_tendency.fields:  'TRADVI%GOCART::CO2ID'         , 'GEOSctm'      , 'CO2_ADVTEND',
+                        'TRADVI%GOCART::COID'          , 'GEOSctm'      , 'CO_ADVTEND',
+               ::
+```
+
 ### 5.5 Running using RAS Calculations
 
 ### 5.6 Running using Forcing Data Files on CS Grid
