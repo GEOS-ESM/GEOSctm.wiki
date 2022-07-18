@@ -39,9 +39,9 @@ The main components of GEOS-5 CTM are:
 
 Before you start manipulating the CTM code, you need to issue the commands to load the modules:
 
-```diff
-+   module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
-+   module load GEOSenv
+```
+   module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
+   module load GEOSenv
 ```
 
 which make available the latest `git`, `CMake`, and `mepo` modules.
@@ -50,15 +50,20 @@ which make available the latest `git`, `CMake`, and `mepo` modules.
 
 Assuming that you want to get the branch name `vXX.YY.ZZ`, issue the command:
 
+```
     git clone -b vXX.YY.ZZ git@github.com:GEOS-ESM/GEOSctm.git
+```
 
 You will get the directory `GEOSctm` that contains:
 
+```
     CMakeLists.txt     CODE_OF_CONDUCT.md  config/          COPYRIGHT  LICENSE-NOSA        README.md
     CMakePresets.json  components.yaml     CONTRIBUTING.md  LICENSE    parallel_build.csh  src/
+```
 
 If we zoom in `src/`, we will have the basic directory structure:
 
+```
     src/
     src/Applications
     src/Applications/GEOSctm_App/
@@ -68,6 +73,7 @@ If we zoom in `src/`, we will have the basic directory structure:
     src/Components/GEOSctm_GridComp/CTMdiffusion_GridComp/
     src/Components/GEOSctm_GridComp/CTMpTracers_GridComp/
     src/Shared/
+```
 
 At this stage, the `Shared/` is empty and the `GEOSctm_GridComp/` folder only has components specific to the CTM (Cinderella, Idealized Passive Tracer, Convection and Diffusion).
 In the next section, we will also obtain the external components (Chemistry, Advection, etc.).
@@ -78,10 +84,13 @@ To be able to compile and run the CTM code, we need to checkout components that 
 
 From the terminal, type:
 
+```
     mepo clone
+```
 
 and the following components will be added (all of them starting with `@`):
 
+```
     @env/
     @cmake/
     src/Shared/@FMS/
@@ -89,30 +98,36 @@ and the following components will be added (all of them starting with `@`):
     src/Shared/@MAPL/
     src/Components/GEOSctm_GridComp/@FVdycoreCubed_GridComp/
     src/Components/GEOSctm_GridComp/@GEOSchem_GridComp/
-       
+```       
 
 ## 3 Compiling the Code
 
 From the `GEOSctm/` directory, issue the commands:
 
+```
     source @env/g5_modules
     mkdir build
     cd build
     cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
     make -j4 install
+```
 
 If everything goes well, the executable `GEOSctm.x` will be in the directory `GEOSctm/install/bin/`.
 
 In case you want to compile the code in debugging mode, the `cmake` command should be:
 
+```
     cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Debug
+```
 
 For other compilation options, please visit [GEOS-ESM/GEOSctm](https://github.com/GEOS-ESM/GEOSctm).
 ## 4 Running the Code
 
 In order to run GEOS-5 CTM, a "setup" script is available with a suite of default configurations. Go to the directory `GEOSctm/install/bin/` and run the script:
 
+```
     ./ctm_setup
+```
 
 You will answer a series of questions to determine the model configuration (horizontal resolution, type of Chemistry, driving dataset, etc.) you are interested in. The table below shows the possible configuration options.
 
@@ -165,8 +180,8 @@ The `CTM_GridComp.rc` file is used to set options for Convection, Diffusion and 
 #### Meteorological Data
 We need to set the variable metType that has two options: 
 
-- MERRA2 (default): data files available from 1979 to present.
-- FP: data files available from February 2014 to present.
+- [x] MERRA2 (default): data files available from 1979 to present.
+- [x] FP: data files available from February 2014 to present.
 
 If you need to use the FP forcing data file...
 
