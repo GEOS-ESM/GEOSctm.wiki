@@ -26,12 +26,12 @@ Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 201
 
 The main components of GEOS-5 CTM are:
 
-- **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
-- **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
-- **Diffusion**: component where various diffusion methods are implemented.
-- **Convection**: component where various convection methods are implemented.
-- **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
-- **CTM Hist**: works along with the Cinderella component only to derive fields for HISTORY.
+- [x] **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
+- [x] **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
+- [x] **Diffusion**: component where various diffusion methods are implemented.
+- [x] **Convection**: component where various convection methods are implemented.
+- [x] **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
+- [x] **CTM Hist**: works along with the Cinderella component only to derive fields for HISTORY.
 
 ## 2 Obtaining the Code
 
@@ -240,39 +240,47 @@ By default, it is assumed that the CX, CY, MFX & MFY are in the lat-lon grid. If
 ### 5.2 Duration of Experiment
 In the process of generating the configuration scripts, the following files were created:
 
-- `CAP.rc`: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
-- `ctm_run.j`: SLURM script
-- `cap_restart`: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
+- [x] `CAP.rc`: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
+- [x] `ctm_run.j`: SLURM script
+- [x] `cap_restart`: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
 
 Assume that we want to carry out a 12-month experiment with January 1, 2005 as starting date.
 We want to run one month at the time. The file cap_restart will have 
 
+```
     20050101 000000
+```
 
 and the file CAP.rc will have the settings:
 
+```
     BEG_DATE: 20000101 000000
     END_DATE: 20060101 000000
     JOB_SGMT: 00000031 000000
+```
 
 Note that the stop date END_DATE is January 1, 2006. We will need to submit the PBS script:
 
+```
     qsub ctm_run.j
+```
 
 When the first job segment is completed (for January 2005), the script will resubmit itself. The file cap_restart will automatically be updated to contain:
 
+```
     20050201 000000
+```
 
 ### 5.3 [ExtData Component](https://geos5.org/wiki/index.php?title=Using_the_ExtData_component)
 GEOS-5 contains the Gridded Component ExtData that has the ability to read from external files variables needed by the model. ExtData
 
-- Relies on a resource file that lists the variables to be read in. Each variable is represented with the following information: short name, dimension, unit, path to netCDF/hdf file containing the variable, variable name in the file, reading frequency, etc.
-- Can perform unit conversion. It has basic scaling and offset calculations.
-- Does time interpolation.
-- Does vertical interpolation.
-- Does on the fly regridding.
-- Is called at every time step before all the other run methods (Physics, Dynamics).
-- Is the last ESMF gridded component the entire code will rely on to look for the availability of a given variable (requested by another ESMF gridded component). If the variable cannot be provided, the code will abort.
+- [x] Relies on a resource file that lists the variables to be read in. Each variable is represented with the following information: short name, dimension, unit, path to netCDF/hdf file containing the variable, variable name in the file, reading frequency, etc.
+- [x] Can perform unit conversion. It has basic scaling and offset calculations.
+- [x] Does time interpolation.
+- [x] Does vertical interpolation.
+- [x] Does on the fly regridding.
+- [x] Is called at every time step before all the other run methods (Physics, Dynamics).
+- [x] Is the last ESMF gridded component the entire code will rely on to look for the availability of a given variable (requested by another ESMF gridded component). If the variable cannot be provided, the code will abort.
 
 #### Files with Multiple Records
 
