@@ -13,7 +13,7 @@ This document describes the basic components of the GEOS-5 CTM, and is a user's 
 obtain and run simulations on the NCCS `Discover` platform. 
 In addition, we provide information on how to change the model configuration input files to meet users' needs.
 
-## <font color="red"> 1 Background </font>
+## <style=color:"red"> 1 Background </style>
 
 The GEOS-5 Chemistry Transport Model (CTM) integrates one configurable CTM with options for running any chemistry module 
 currently available within the GEOS-5 GCM code base.
