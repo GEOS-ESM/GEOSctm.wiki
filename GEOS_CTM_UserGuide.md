@@ -13,7 +13,7 @@ This document describes the basic components of the GEOS-5 CTM, and is a user's 
 obtain and run simulations on the NCCS `Discover` platform. 
 In addition, we provide information on how to change the model configuration input files to meet users' needs.
 
-## <style="color:red"> 1 Background </style>
+## 1 Background
 
 The GEOS-5 Chemistry Transport Model (CTM) integrates one configurable CTM with options for running any chemistry module 
 currently available within the GEOS-5 GCM code base.
@@ -39,9 +39,9 @@ The main components of GEOS-5 CTM are:
 
 Before you start manipulating the CTM code, you need to issue the commands to load the modules:
 
-```
-   module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
-   module load GEOSenv
+```diff
++   module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
++   module load GEOSenv
 ```
 
 which make available the latest `git`, `CMake`, and `mepo` modules.
