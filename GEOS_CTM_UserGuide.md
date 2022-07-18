@@ -105,6 +105,7 @@ In case you want to compile the code in debugging mode, the `cmake` command shou
 
     cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Debug
 
+For other compilation options, please visit [GEOS-ESM/GEOSctm](https://github.com/GEOS-ESM/GEOSctm).
 ## 4 Running the Code
 
 In order to run GEOS-5 CTM, a "setup" script is available with a suite of default configurations. Go to the directory `GEOSctm/install/bin/` and run the script:
@@ -121,6 +122,7 @@ You will answer a series of questions to determine the model configuration (hori
 
 The script will automatically generate configuration files and run scripts. In your experiment directory, it will create:
 
+```
     CAP.rc:                 file containing information on start date & time,
                             end date & time of job segment, duration of job
                             segment, stop date & time of entire experiment.
@@ -132,16 +134,21 @@ The script will automatically generate configuration files and run scripts. In y
                             driving (MERRA2 or FP) 
     GEOSCTM.rc:             file for setting model parameters
     MAPL_ExtData.rc:        file needed by ExtData to read external data files
+```
 
 Before submitting the job script, create the file:
 
+```
     cap_restart:            ASCII file containing (single line) starting the
                             date (YYYYMMDD) and time (HHMMSS) of the job segment
                             in the format: YYYYMMDD HHMMSS
+```
 
 and then issue the command:
 
+```
     qsub ctm_run.j
+```
 
 **Remark:** When you run the `ctm_setup` script, the template files `MERRA2_ExtData.rc.tmpl` 
 `FP_ExtData.rc.tmpl` are generated.
@@ -154,26 +161,71 @@ At run time, the SLURM script `ctm_run.j` manipulates one of them (based on the 
 The `CTM_GridComp.rc` file is used to set options for Convection, Diffusion and the type meteorological data.
 
 #### Meteorological Data
-We need to set the variable metType that has two options: MERRA2 (default, can also be used for FP-IT data) and XXXXXXX.
+We need to set the variable metType that has two options: 
+
+- MERRA2 (default): data files available from 1979 to present.
+- FP: data files available from February 2014 to present.
 
 If you need to use the FP forcing data file...
 
 #### Convection
-By default, Convection is activated for GMI and not for other configurations. In case we want to exercise Convection for non-GMI experiments, we need to set:
+By default, Convection is activated all configurations but not the Idealized Passive Trace configuration (where Convection is not needed). For the GMI Chemistry, we have the setting:
 
+```
+      do_ctmConvection: T
+            convecType: 2  
+```
+
+For the other configurations, we have:
+
+```
       do_ctmConvection: T
             convecType: 1  # convective transport only
+```
+
 
 #### Diffusion
-By default, Duffusion is activated all configurations but Passive Tracer. In case we want to exercise Diffusion, we need to set:
+By default, Duffusion is activated all configurations but Idealized Passive Tracer. In case we want to exercise Diffusion, we need to set:
+
+```
       do_ctmDiffusion: T
+```
+
+#### Reading the Pressure Field from External Data Files
+
+In earlier versions of the code, the atmospheric 3D pressure (PLE) was read in (by default) from external data files. 
+The code was modified to allow the reading of the surface pressure (PS) instead and PLE is calculated using PS and the AKs and BKs.
+If users still want to read PLE, they need ro set:
+
+```
+    read_PLE: T
+```
+
+#### Turning Off Advection
+
+By default, Advection is always turned on regardless of the configuration used. If you do not want to exercise the Advection component, use the setting:
+
+```
+    do_ctmAdvection: F
+```
+
+#### Read Courant Numbers and Mass Fluxes for Advection
+
+By default, the courant numbers (CX & CY) and the mass fluxes (MFX & MFY) are calculated by the CTM Cinderella component using the wind fields and the 3D pressure.
+There is also an option to read in CX, CY, MFX & MFY from forcing data files. You following setting is needed:
+
+```
+    read_advCoreFields: T
+``` 
+
+By default, it is assume that the CX, CY, MFX & MFY are in the lat-lon grid. If they are instead in the cubed-sphere grid, the surface pressure (PS) and the specific humidity (Q) also need to be read in the cubed-sphere grid.
 
 ### 5.2 Duration of Experiment
 In the process of generating the configuration scripts, the following files were created:
 
-- CAP.rc: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
-- ctm_run.j: SLURM script
-- cap_restart: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
+- `CAP.rc`: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
+- `ctm_run.j`: SLURM script
+- `cap_restart`: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
 
 Assume that we want to carry out a 12-month experiment with January 1, 2005 as starting date.
 We want to run one month at the time. The file cap_restart will have 
