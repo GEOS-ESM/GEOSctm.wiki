@@ -246,7 +246,7 @@ When the first job segment is completed (for January 2005), the script will resu
 
     20050201 000000
 
-### 5.3 ExtData Component
+### 5.3 [ExtData Component](https://geos5.org/wiki/index.php?title=Using_the_ExtData_component)
 GEOS-5 contains the Gridded Component ExtData that has the ability to read from external files variables needed by the model. ExtData
 
 - Relies on a resource file that lists the variables to be read in. Each variable is represented with the following information: short name, dimension, unit, path to netCDF/hdf file containing the variable, variable name in the file, reading frequency, etc.
@@ -259,17 +259,29 @@ GEOS-5 contains the Gridded Component ExtData that has the ability to read from 
 
 #### Files with Multiple Records
 
+
 ```
+PrimaryExports%%
+# ---------|-------------|-------|--------|----------------------|--------|--------|-------------|----------|
+#  Import  |             |       | Regrid |        Refresh       | OffSet | Scale  | Variable On |   File   |
+#  Name    |    Units    | Clim  | Method |     Time Template    | Factor | Factor |     File    | Template |
+# ---------|-------------|-------|--------|----------------------|--------|--------|-------------|----------|
 SLP         'Pa'             N        N           0                 0.0      1.0     SLP          /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
 T           'K'              N        N           0                 0.0      1.0     T             /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
 PS          'Pa'             N        N           0                 0.0      1.0     PS           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
 UC0;VC0     'm s-1'          N        N           0                 0.0      1.0     U;V           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
-UC1;VC1     'm s-1'          N        N           0;730            0.0      1.0     U;V    /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0     U;V    /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
 ```
 
 #### Files with One Record
 
+This option applies to FP data files
 ```
+PrimaryExports%%
+# ---------|-------------|-------|--------|----------------------|--------|--------|-------------|----------|
+#  Import  |             |       | Regrid |        Refresh       | OffSet | Scale  | Variable On |   File   |
+#  Name    |    Units    | Clim  | Method |     Time Template    | Factor | Factor |     File    | Template |
+# ---------|-------------|-------|--------|----------------------|--------|--------|-------------|----------|
 SLP         'Pa'             N        N           0                 0.0      1.0     SLP          /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg1_2d_slv_Nx.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
 T           'K'              N        N           0                 0.0      1.0     T             /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
 PS          'Pa'             N        N           0                 0.0      1.0     PS           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst3_3d_asm_Nv.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P03:00
