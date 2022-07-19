@@ -463,7 +463,7 @@ after making your changes and committing them to your local feature branch repos
 
 [Chin et al., 2000] Chin, M., Rood, R. B., Lin, S.-J., Muller, J., and Thompson, A. (2000). Atmospheric sulfur cycle simulated in the global model GOCART: model description and global properties. J. Geophys. Res., 105:24671–24687.
 
-[Kouatchou et al., 2015] Kouatchou, J., A. Molod, J. E. Nielsen, B. Auer, W. Putman and T. Clune, GEOS-5 Chemistry Transport Model User’s Guide. GMAO Office Note No. 8 (Version 1.0), 26 pp, available from http://gmao.gsfc.nasa.gov/pubs/office_notes.
+[Kouatchou et al., 2015] Kouatchou, J., A. Molod, J. E. Nielsen, B. Auer, W. Putman and T. Clune (2015). [GEOS-5 Chemistry Transport Model User’s Guide](https://gmao.gsfc.nasa.gov/pubs/docs/Kouatchou783.pdf). GMAO Office Note No. 8 (Version 1.0), 26 pp.
 
 [Kouatchou et al., 2017] Kouatchou, J., T. Clune, B. Auer, J. E. Nielsen and A. Molod (2017) [Parallel performance analysis of two infrastructure frameworks for GMI chemistry](https://ams.confex.com/ams/97Annual/webprogram/Paper315705.html), American Meteorological Society’s Third Symposium on High Performance Computing for Weather, Water, and Climate.
 
