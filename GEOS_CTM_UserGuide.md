@@ -27,11 +27,13 @@ Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 201
 The main components of GEOS-5 CTM are:
 
 - [x] **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
-- [x] **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
-- [x] **Diffusion**: component where various diffusion methods are implemented.
-- [x] **Convection**: component where various convection methods are implemented.
+- [x] **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as TR, GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
 - [x] **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
 - [x] **CTM Hist**: works along with the Cinderella component only to derive fields for HISTORY.
+- [x] **Diffusion**: component where various diffusion methods are implemented.
+- [x] **Convection**: component where various convection methods are implemented.
+- [x] **Idealized Passive Tracer**: is meant to analyze the mass conservation of tracers that are only advected.
+
 
 ## 2 Obtaining the Code
 
