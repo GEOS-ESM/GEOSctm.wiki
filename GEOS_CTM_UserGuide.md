@@ -35,6 +35,9 @@ The main components of GEOS-5 CTM are:
 - [x] **Idealized Passive Tracer**: is meant to analyze the mass conservation of tracers that are only advected.
 
 
+
+***
+
 ## 2 Obtaining the Code
 
 ### Initial Steps
@@ -101,6 +104,8 @@ and the following components will be added (all of them starting with `@`):
     src/Components/GEOSctm_GridComp/@FVdycoreCubed_GridComp/
     src/Components/GEOSctm_GridComp/@GEOSchem_GridComp/
 ```       
+
+***
 
 ## 3 Compiling the Code
 
@@ -173,6 +178,8 @@ and then issue the command:
 `FP_ExtData.rc.tmpl` are generated.
 At run time, the SLURM script `ctm_run.j` manipulates one of them (based on the initial settings)
  to create a file similar to MAPL_ExtData.rc.
+
+***
 
 ## 5 Changing Default Configuration
 ### 5.1 CTM_GridComp.rc File
@@ -449,6 +456,8 @@ It is required to have the following setting in the `CTM_GridComp.rc` file:
     read_advCoreFields: T
 ```
 
+***
+
 ## 6 Making Changes to the Code
 
 If you need to make changes to the code, we recommend that you first create a feature branch, immediately after checking out the code:
@@ -459,7 +468,9 @@ after making your changes and committing them to your local feature branch repos
 
     git push --set-upstream origin feature_branch_name
 
-### Bibliography
+***
+
+## Bibliography
 
 [Bey et al., 2001] Bey, I., Jacob, D. J., M.Yantosca, R., Logan, J. A., Filed, B. D., Fiore, A. M., Li, Q., Liu, H. Y., Mickley, L. J., and Schiltz, M. G. (2001). Global modeling of tropospheric chemistry with assimilated meteorology: Model description and evaluation,. J. Geophys. Res., 106:23073–23095.
 
