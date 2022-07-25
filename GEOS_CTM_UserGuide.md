@@ -29,7 +29,7 @@ The main components of GEOS-5 CTM are:
 - [x] **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
 - [x] **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as TR, GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
 - [x] **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
-- [x] **CTM Hist**: works along with the Cinderella component only to derive fields for HISTORY.
+- [x] **CTM Hist**: works along with the Cinderella component to only derive fields for HISTORY.
 - [x] **Diffusion**: component where various diffusion methods are implemented.
 - [x] **Convection**: component where various convection methods are implemented.
 - [x] **Idealized Passive Tracer**: is meant to analyze the mass conservation of tracers that are only advected.
@@ -42,7 +42,7 @@ The main components of GEOS-5 CTM are:
 
 ### Initial Steps
 
-Before you start manipulating the CTM code, you need to issue the commands to load the modules:
+Before you start manipulating the CTM code, you need to load the necessary modules:
 
 ```
    module use -a /discover/Swede/gmao_SIteam/modulefiles-SLES12
@@ -59,7 +59,7 @@ Assuming that you want to get the branch name `vXX.YY.ZZ`, issue the command:
     git clone -b vXX.YY.ZZ git@github.com:GEOS-ESM/GEOSctm.git
 ```
 
-You will get the directory `GEOSctm` that contains:
+You will get the directory `GEOSctm/` that contains:
 
 ```
     CMakeLists.txt     CODE_OF_CONDUCT.md  config/          COPYRIGHT  LICENSE-NOSA        README.md
@@ -80,12 +80,12 @@ If we zoom in `src/`, we will have the basic directory structure:
     src/Shared/
 ```
 
-At this stage, the `Shared/` is empty and the `GEOSctm_GridComp/` folder only has components specific to the CTM (Cinderella, Idealized Passive Tracer, Convection and Diffusion).
-In the next section, we will also obtain the external components (Chemistry, Advection, etc.).
+At this stage, the `Shared/` directory is empty and the `GEOSctm_GridComp/` folder only has components specific to the CTM (Cinderella, Idealized Passive Tracer, Convection and Diffusion).
+In the next section, we will also obtain the external components (Chemistry, Advection, etc.) required to compile and run the CTM code.
 
 ### Checkout the External Components
 
-To be able to compile and run the CTM code, we need to checkout components that are not specific to the CTM.
+To be able to compile and run the CTM code, we need to checkout components that are not specific or unique to the CTM.
 
 From the terminal, type:
 
@@ -128,9 +128,14 @@ In case you want to compile the code in debugging mode, the `cmake` command shou
 ```
 
 For other compilation options, please visit [GEOS-ESM/GEOSctm](https://github.com/GEOS-ESM/GEOSctm).
+
+***
+
 ## 4 Running the Code
 
-In order to run GEOS-5 CTM, a "setup" script is available with a suite of default configurations. Go to the directory `GEOSctm/install/bin/` and run the script:
+### 4.1 Creating an Experiment Directory
+
+In order to run a GEOS-5 CTM experiment, we recommend that you always execute the  "setup" script that has a suite of default configurations. Go to the directory `GEOSctm/install/bin/` and type:
 
 ```
     ./ctm_setup
@@ -144,7 +149,8 @@ You will answer a series of questions to determine the model configuration (hori
 | Chemistry | Passive Tracer, GOCART, GMI, Idealized Passive Tracer |
 | Driving Dataset | MERRA2, FP |
 
-The script will automatically generate configuration files and run scripts. In your experiment directory, it will create:
+The script will automatically generate configuration files and run scripts. 
+An experiment directory (which name and location you provided in the previous step) is created and contains:
 
 ```
     CAP.rc:                 file containing information on start date & time,
@@ -160,7 +166,9 @@ The script will automatically generate configuration files and run scripts. In y
     MAPL_ExtData.rc:        file needed by ExtData to read external data files
 ```
 
-Before submitting the job script, create the file:
+### 4.2 Running your Experiment
+
+You need to go to your experiment directory and first create the file:
 
 ```
     cap_restart:            ASCII file containing (single line) starting the
@@ -168,11 +176,13 @@ Before submitting the job script, create the file:
                             in the format: YYYYMMDD HHMMSS
 ```
 
-and then issue the command:
+Before issuing the command:
 
 ```
     qsub ctm_run.j
 ```
+
+you may want to edit few files (see next section) to select additional options for your experiment.
 
 **Remark:** When you run the `ctm_setup` script, the template files `MERRA2_ExtData.rc.tmpl` 
 `FP_ExtData.rc.tmpl` are generated.
