@@ -285,7 +285,7 @@ and the file CAP.rc will have the settings:
 Note that the stop date END_DATE is January 1, 2006. We will need to submit the PBS script:
 
 ```
-    qsub ctm_run.j
+    sbatch ctm_run.j
 ```
 
 When the first job segment is completed (for January 2005), the script will resubmit itself. The file cap_restart will automatically be updated to contain:
@@ -294,8 +294,8 @@ When the first job segment is completed (for January 2005), the script will resu
     20050201 000000
 ```
 
-### 5.3 [ExtData Component](https://geos5.org/wiki/index.php?title=Using_the_ExtData_component)
-GEOS-5 contains the Gridded Component ExtData that has the ability to read from external files variables needed by the model. ExtData
+### 5.3 ExtData Component
+GEOS-5 contains the [Gridded Component ExtData](https://geos5.org/wiki/index.php?title=Using_the_ExtData_component) that has the ability to read from external files variables needed by the model. ExtData
 
 - [x] Relies on a resource file that lists the variables to be read in. Each variable is represented with the following information: short name, dimension, unit, path to netCDF/hdf file containing the variable, variable name in the file, reading frequency, etc.
 - [x] Can perform unit conversion. It has basic scaling and offset calculations.
@@ -340,7 +340,9 @@ UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0
 ### 5.4 Outputting Variables
 
 #### Component Names
-To produce a field by the HISTORY component, it is important to know the acronym of the component which owns it. The table below lists the main component names and their acronyms.
+The model outputs are controlled through a resource file named [`HISTORY.rc`](https://geos5.org/wiki/index.php?title=History_Control).
+To produce a field, it is important to know the acronym of the component which owns it. 
+The table below lists the main component names and their acronyms.
 
 | Component Name | Name in HISTORY.rc |
 | --- | --- |
