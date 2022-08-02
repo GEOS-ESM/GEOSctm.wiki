@@ -53,10 +53,12 @@ which make available the latest `git`, `CMake`, and `mepo` modules.
 
 ### Cloning the CTM Code
 
-Assuming that you want to get the branch name `vXX.YY.ZZ`, issue the command:
+To have a list of available releases of the code, go to [https://github.com/GEOS-ESM/GEOSctm/releases][https://github.com/GEOS-ESM/GEOSctm/releases).
+
+As example, to get release `v2.2.1`, issue the command:
 
 ```
-    git clone -b vXX.YY.ZZ git@github.com:GEOS-ESM/GEOSctm.git
+    git clone -b v2.1.1 git@github.com:GEOS-ESM/GEOSctm.git
 ```
 
 You will get the directory `GEOSctm/` that contains:
@@ -87,7 +89,7 @@ In the next section, we will also obtain the external components (Chemistry, Adv
 
 To be able to compile and run the CTM code, we need to checkout components that are not specific or unique to the CTM.
 
-From the terminal, type:
+From within `GEOSctm`, type:
 
 ```
     mepo clone
@@ -176,10 +178,13 @@ You need to go to your experiment directory and first create the file:
                             in the format: YYYYMMDD HHMMSS
 ```
 
+You will also need to obtain a restart file from a previous CTM or CCM experiment. 
+This is a requirement if you plan to run any Chemistry configuration (TR, GOCART, GMI).
+
 Before issuing the command:
 
 ```
-    qsub ctm_run.j
+    sbatch ctm_run.j
 ```
 
 you may want to edit few files (see next section) to select additional options for your experiment.
@@ -261,7 +266,6 @@ In the process of generating the configuration scripts, the following files were
 
 - [x] `CAP.rc`: contains begin/end date and time of entire job, stop date, duration (in days) of each job segment.
 - [x] `ctm_run.j`: SLURM script
-- [x] `cap_restart`: contains two numbers pointing to the starting date YYYYMMDD and starting hour HHMMSS of the job.
 
 Assume that we want to carry out a 12-month experiment with January 1, 2005 as starting date.
 We want to run one month at the time. The file cap_restart will have 
@@ -275,7 +279,7 @@ and the file CAP.rc will have the settings:
 ```
     BEG_DATE: 20000101 000000
     END_DATE: 20060101 000000
-    JOB_SGMT: 00000031 000000
+    JOB_SGMT: 00000100 000000
 ```
 
 Note that the stop date END_DATE is January 1, 2006. We will need to submit the PBS script:
@@ -447,7 +451,7 @@ You can output the tendencies of the fields friendly to those components.
                ::
 ```
 
-### 5.5 Running using RAS Calculations
+### 5.5 Running with RAS Calculations
 
 When the setting:
 
@@ -455,7 +459,7 @@ When the setting:
     enable_rasCalculations: T
 ```
 
-is available in the `CTM_GridComp.rc` file, the CTM Cinderella component will compute (suing the RAS module) the convective mass fluxes and pass them to the Convective components.
+is available in the `CTM_GridComp.rc` file, the CTM Cinderella component will compute (using the RAS module) the convective mass fluxes and pass them to the Convective components.
 
 ### 5.6 Running using Forcing Data Files on CS Grid
 
