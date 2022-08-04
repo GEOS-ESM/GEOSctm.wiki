@@ -26,15 +26,28 @@ Detailed information about the GEOS-5 CTM is available in [Kouatchou et al., 201
 
 The main components of GEOS-5 CTM are:
 
-- [x] **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`.
+- [x] **AdvCore**: the transport component which source code is part of the GEOS-5 directory `@FVdycoreCubed_GridComp/`. 
 - [x] **Chemistry**: the GEOS-5 Chemistry component which contains all the options for chemistry models available in GEOS-5 GCM, such as TR, GOCART, GMI, GEOS-Chem, etc. The entire GEOS-5 `@GEOSchem_GridComp/` defines this component.
-- [x] **GEOS-5 CTM Cinderella**: a component which primary role is to provide services to the other components. For instance, it will compute the courant numbers or derive variables needed for RAS calculations.
+- [x] **GEOS-5 CTM Cinderella Component(CC)**: Its primarily role is to provide services to all the other components in the CTM. It is used to derive needed fields that are not directly available in external data files. For instance, it will read the pressure and the winds to compute the mass fluxes and courant numbers required by AdvCore.
 - [x] **CTM Hist**: works along with the Cinderella component to only derive fields for HISTORY.
-- [x] **Diffusion**: component where various diffusion methods are implemented.
-- [x] **Convection**: component where various convection methods are implemented.
-- [x] **Idealized Passive Tracer**: is meant to analyze the mass conservation of tracers that are only advected.
+- [x] **Diffusion**: uses Eddy mixing coefficients and SFC concentration of constituents to do an implicit diffusion calculation that conserves constituent masses during mixing.
+- [x] **Convection**: uses information about the behavior of the moist process to perform convective transport and scavenging. Two main options are available in the Convection component: (1) Convective transport only for non-GMI Chemistry modules. (2) Convective transport combined with scavenging for GMI only.
+- [x] **Idealized Passive Tracer**: is used to test how ell AdvCore transports tracers, especially how the mass of each tracer is conserved over time.
+
+**Remark:** Because of its nature, CC (and also the CTM Hist) is the only component that can be subject to code changes as result of the addition of new components, the use of a new set of meteorological data, etc.
+
+The role of the Parent Component (PC) is to combine all the different components, to define how components and
+data are connected to each other and to establish the order they are called (both during the initialization and time
+stepping procedures). The PC does not any knowledge of what individual components do internally. 
+The figure below shows a basic flowchart of GEOS-5 CTM with all its major components.
+
+A PICTURE WILL BE PLACED HERE
 
 
+The source of code for GEOS-5 CTM is maintained in a Git repository that is shared with the GEOS-5 code. 
+In fact, GEOS-5 CTM is a Git module (can be seen as a symbolic name for sets of
+files or it is generally a symbolic name for a particular directory in the repository) of the entire GEOS-5 repository.
+Any changes made in the components (owned by GEOS-5), are automatically available to GEOS-5 CTM through the repository.
 
 ***
 
