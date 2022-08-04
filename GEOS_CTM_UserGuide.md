@@ -250,7 +250,7 @@ By default, Advection is always turned on regardless of the configuration used. 
     do_ctmAdvection: F
 ```
 
-#### Read Courant Numbers and Mass Fluxes for Advection
+#### Reading Courant Numbers and Mass Fluxes for Advection
 
 By default, the courant numbers (CX & CY) and the mass fluxes (MFX & MFY) are calculated by the CTM Cinderella component using the wind fields and the 3D pressure.
 There is also an option to read in CX, CY, MFX & MFY from forcing data files. You following setting is needed:
@@ -260,6 +260,19 @@ There is also an option to read in CX, CY, MFX & MFY from forcing data files. Yo
 ``` 
 
 By default, it is assumed that the CX, CY, MFX & MFY are in the lat-lon grid. If they are instead in the cubed-sphere grid, the surface pressure (PS) and the specific humidity (Q) also need to be read in the cubed-sphere grid.
+This setting has been tested using the GEOS FP forcing data where the ExtData template file included:
+
+```
+CX          '1'              N        N           0                 0.0      1.0     CX           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
+CY          '1'              N        N           0                 0.0      1.0     CY           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
+MFX         'Pa m+2 s-1'     N        N           0                 0.0      1.0     MFXC         /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
+MFY         'Pa m+2 s-1'     N        N           0                 0.0      1.0     MFYC         /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.tavg_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:30:00P01:00
+
+PS          'Pa'             N        N           0                 0.0      1.0     PS           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P01:00
+PS0         'Pa'             N        N           0                 0.0      1.0     PS           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P01:00
+PS1         'Pa'             N        N           0;730             0.0      1.0     PS           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P01:00
+Q           'kg kg-1'        N        N           0                 0.0      1.0     QV           /gpfsm/dnb04/projects/p14/pub/fp/das/Y%y4/M%m2/D%d2/GEOS.fp.asm.inst_1hr_ctm_c0720_v72.%y4%m2%d2_%h2%n2.V01.nc4 2015-01-01T00:00:00P01:00
+```
 
 ### 5.2 Duration of Experiment
 In the process of generating the configuration scripts, the following files were created:
