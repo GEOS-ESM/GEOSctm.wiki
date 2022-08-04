@@ -341,11 +341,16 @@ PrimaryExports%%
 #  Name    |    Units    | Clim  | Method |     Time Template    | Factor | Factor |     File    | Template |
 # ---------|-------------|-------|--------|----------------------|--------|--------|-------------|----------|
 SLP         'Pa'             N        N           0                 0.0      1.0     SLP          /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
-T           'K'              N        N           0                 0.0      1.0     T             /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+T           'K'              N        N           0                 0.0      1.0     T            /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
 PS          'Pa'             N        N           0                 0.0      1.0     PS           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.tavg1_2d_slv_Nx.%y4%m2%d2.nc4
 UC0;VC0     'm s-1'          N        N           0                 0.0      1.0     U;V           /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
-UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0     U;V    /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
+UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0     U;V          /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
 ```
+
+The `0;730` in the `Refresh Time Template` section means that the field will be read at current time plus `7` minutes and `30` seconds. 
+ExtData will automatically perform the time interpolation. This setting is mainly used fields needed by AdvCore.
+It is important to note that `7` minutes and `30` seconds' corresponds to the model time step. 
+
 
 #### Files with One Record
 
