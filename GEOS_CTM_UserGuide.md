@@ -41,9 +41,7 @@ data are connected to each other and to establish the order they are called (bot
 stepping procedures). The PC does not any knowledge of what individual components do internally. 
 The figure below shows a basic flowchart of GEOS-5 CTM with all its major components.
 
-[[https://github.com/GEOS-ESM/GEOSctm/wiki/images/GEOS_CTM_flowchart.pdf]]
-
-[[images/GEOS_CTM_flowchart.pdf]]
+[[images/GEOS_CTM_flowchart.png]]
 
 The source of code for GEOS-5 CTM is maintained in a Git repository that is shared with the GEOS-5 code. 
 In fact, GEOS-5 CTM is a Git module (can be seen as a symbolic name for sets of
