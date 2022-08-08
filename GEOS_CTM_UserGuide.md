@@ -347,12 +347,14 @@ UC0;VC0     'm s-1'          N        N           0                 0.0      1.0
 UC1;VC1     'm s-1'          N        N           0;730             0.0      1.0     U;V          /discover/nobackup/projects/gmao/merra2/data/products/d5124_m2_@sMonth/Y%y4/M%m2/@MERRA2type.inst3_3d_asm_Nv.%y4%m2%d2.nc4
 ```
 
-The `0;730` in the `Refresh Time Template` section means that the field will be read at current time plus `7` minutes and `30` seconds. 
-ExtData will automatically perform the time interpolation. This setting is mainly used fields needed by AdvCore.
-It is important to note that `7` minutes and `30` seconds' corresponds to the model time step. 
+We want to make few remarks above settings:
+
+- The notation `UC0;VC0` states that the fields `UC0` and `VC0` are regridded together as a vector where `UC0` represents the tangential component in the longitudinal direction. The two fields are transformed to a cartesian vector, each component of the cartesian vector is regridded as a scalar and the resulting vector is transformed back to the tangential components on the sphere.
+- The `0;730` in the `Refresh Time Template` section means that the field will be read at current time plus `7` minutes and `30` seconds. ExtData will automatically perform the time interpolation. This setting is mainly used fields needed by AdvCore.
+It is important to note that `7` minutes and `30` seconds corresponds to the model time step. 
 
 
-#### Files with One Record
+#### Files with One Time Record
 
 This option applies to FP data files
 ```
